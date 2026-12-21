@@ -8,7 +8,9 @@ Reads the one line of integers the grader leaves in /input, sums the
 squares of the even integers exactly (they can run to 1,000 digits),
 and writes the total to the matching file in /output. Parity comes
 from each integer's last digit, so odd giants are skipped without a
-big-integer conversion.
+big-integer conversion. When a sample shows repeats are common, the
+tokens are tallied first and each distinct even value is squared
+once; otherwise a plain loop handles the line.
 
 ## Run it
 

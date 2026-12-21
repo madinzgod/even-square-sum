@@ -21,17 +21,18 @@ def solve(data: bytes) -> int:
     total = 0
     # A wider sample keeps the dispatch decision stable when repeats
     # are spread unevenly through the line.
+    convert = int
     if len(tokens) > 1024 and len(set(tokens[:1024])) < 512:
         for token, count in Counter(tokens).items():
             if token[-1] & 1 == 0:
-                value = int(token)
+                value = convert(token)
                 total += count * value * value
         return total
     for token in tokens:
         # Last byte is the last digit; '0' is 48, so an even digit has
         # an even byte value. This holds for negatives too.
         if token[-1] & 1 == 0:
-            value = int(token)
+            value = convert(token)
             total += value * value
     return total
 
