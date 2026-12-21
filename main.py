@@ -6,8 +6,10 @@ to 1,000 digits, so parity is read from the last digit and only even
 integers are converted with int() -- odd giants never pay for a big
 conversion, and every square stays exact.
 
-Repeated tokens are tallied first, so a value that appears many times
-is converted and squared once and then multiplied by its count.
+Tallying repeated tokens only pays when repeats are common, so a
+sample of the first tokens decides: mostly-distinct input takes the
+plain loop, repeat-heavy input is tallied and each distinct even
+value is converted and squared once.
 """
 
 import os
@@ -15,13 +17,20 @@ from collections import Counter
 
 
 def solve(data: bytes) -> int:
+    tokens = data.split()
     total = 0
-    for token, count in Counter(data.split()).items():
+    if len(tokens) > 512 and len(set(tokens[:512])) < 256:
+        for token, count in Counter(tokens).items():
+            if token[-1] & 1 == 0:
+                value = int(token)
+                total += count * value * value
+        return total
+    for token in tokens:
         # Last byte is the last digit; '0' is 48, so an even digit has
         # an even byte value. This holds for negatives too.
         if token[-1] & 1 == 0:
             value = int(token)
-            total += count * value * value
+            total += value * value
     return total
 
 
