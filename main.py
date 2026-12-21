@@ -19,7 +19,9 @@ from collections import Counter
 def solve(data: bytes) -> int:
     tokens = data.split()
     total = 0
-    if len(tokens) > 512 and len(set(tokens[:512])) < 256:
+    # A wider sample keeps the dispatch decision stable when repeats
+    # are spread unevenly through the line.
+    if len(tokens) > 1024 and len(set(tokens[:1024])) < 512:
         for token, count in Counter(tokens).items():
             if token[-1] & 1 == 0:
                 value = int(token)
