@@ -5,19 +5,23 @@ the answer from the matching file under /output. Integers may have up
 to 1,000 digits, so parity is read from the last digit and only even
 integers are converted with int() -- odd giants never pay for a big
 conversion, and every square stays exact.
+
+Repeated tokens are tallied first, so a value that appears many times
+is converted and squared once and then multiplied by its count.
 """
 
 import os
+from collections import Counter
 
 
 def solve(data: bytes) -> int:
     total = 0
-    for token in data.split():
+    for token, count in Counter(data.split()).items():
         # Last byte is the last digit; '0' is 48, so an even digit has
         # an even byte value. This holds for negatives too.
         if token[-1] & 1 == 0:
             value = int(token)
-            total += value * value
+            total += count * value * value
     return total
 
 
